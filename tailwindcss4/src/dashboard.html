@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ServiceEase Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-green-400 text-white flex flex-col">
+      <div class="p-4 text-2xl font-bold border-b border-blue-700">
+      
+      </div>
+      <nav class="flex-1 p-2">
+        <a href="dashboard.html" class="block px-4 py-2 rounded hover:bg-blue-700">Dashboard</a>
+       <div>
+  <button onclick="toggleDropdown()" 
+          class="w-full flex justify-between items-center px-4 py-2 rounded hover:bg-blue-700 focus:outline-none">
+    Clients
+    <svg id="dropdownIcon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+  <div id="clientsDropdown" class="hidden pl-4">
+    <a href="add-client.html" class="block px-4 py-2 rounded hover:bg-blue-700">+ Add Client</a>
+    <a href="depedschools.html" class="block px-4 py-2 rounded hover:bg-blue-700">DepEd Schools</a>
+    <a href="privateschools.html" class="block px-4 py-2 rounded hover:bg-blue-700">Private Schools</a>
+    <a href="privatecompanies.html" class="block px-4 py-2 rounded hover:bg-blue-700">Private Companies</a>
+    <a href="lgus.html" class="block px-4 py-2 rounded hover:bg-blue-700">LGUs</a>
+  </div>
+</div>
+        <a href="inventory.html" class="block px-4 py-2 rounded hover:bg-blue-700">Inventory</a>
+        <a href="printers.html" class="block px-4 py-2 rounded hover:bg-blue-700">Printers</a> 
+        <a href="technician.html" class="block px-4 py-2 rounded hover:bg-blue-700">Technician</a>
+      <a href="coordinator.html" class="block px-4 py-2 rounded hover:bg-blue-700">Coordinator</a>
+      </nav>
+      <div class="p-4 border-t border-blue-700">
+        <button class="w-full bg-red-600 hover:bg-red-700 px-4 py-2 rounded">
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="flex-1 flex flex-col">
+      <!-- Top navbar -->
+      <header class="bg-white shadow px-6 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold text-gray-800">Dashboard</h1>
+        <div class="flex items-center space-x-4">
+          <span class="text-gray-600">Hello, Admin</span>
+          <img src="https://via.placeholder.com/40" class="rounded-full border" alt="Profile" />
+        </div>
+      </header>
+
+      <!-- Page content -->
+      <main class="p-6 flex-1 overflow-y-auto">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          <div class="bg-white p-4 rounded shadow">
+            <h2 class="text-gray-500">Total Clients</h2>
+            <p class="text-2xl font-bold text-blue-700">12</p>
+          </div>
+          <div class="bg-white p-4 rounded shadow">
+            <h2 class="text-gray-500">Total Printers</h2>
+            <p class="text-2xl font-bold text-green-600">8</p>
+          </div>
+          <div class="bg-white p-4 rounded shadow">
+            <h2 class="text-gray-500">Inventory Items</h2>
+            <p class="text-2xl font-bold text-red-600">400</p>    
+          </div>
+          <div class="bg-white p-4 rounded shadow">
+            <h2 class="text-gray-500">Low Stocks Alerts</h2>
+            <p class="text-2xl font-bold text-red-600">4</p>    
+          </div>
+        </div>
+<!-- Example Table -->
+<div class="bg-white rounded shadow p-4">
+  <h1 class="text-lg font-bold mb-4">System Overview</h1>
+  <div class="overflow-x-auto">
+    <table class="w-full table-auto border-collapse">
+      <thead>
+        <tr class="bg-gray-200 text-gray-600">
+          <th class="px-4 py-2 text-left">ID</th>
+          <th class="px-4 py-2 text-left">Client</th>
+          <th class="px-4 py-2 text-left">Issue</th>
+          <th class="px-4 py-2 text-left">Status</th>
+          <th class="px-4 py-2 text-left">Action</th>
+        </tr>
+      </thead>
+      <tbody id="requestTable">
+        <tr class="border-b">
+          <td class="px-4 py-2">REQ-001</td>
+          <td class="px-4 py-2">ABC Corp</td>
+          <td class="px-4 py-2">Printer not working</td>
+          <td class="px-4 py-2 text-yellow-600">Pending</td>
+          <td class="px-4 py-2">
+            <button class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">
+              View
+            </button>
+          </td>
+        </tr>
+        <!-- More rows can be added dynamically -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DepEd Schools Clients Table -->
+<div class="bg-white rounded shadow p-4 mt-6">
+  <h1 class="text-lg font-bold mb-4">DepEd Schools Clients</h1>
+  <div class="flex justify-between mb-4">
+    <input type="text" placeholder="Search by name, code, or location"
+           class="border px-3 py-2 rounded w-1/2">
+    <select class="border px-3 py-2 rounded">
+      <option>All Statuses</option>
+      <option>Active</option>
+      <option>Inactive</option>
+    </select>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full table-auto border-collapse">
+      <thead>
+        <tr class="bg-gray-200 text-gray-600">
+          <th class="px-4 py-2 text-left">Institutional Code</th>
+          <th class="px-4 py-2 text-left">Client Name</th>
+          <th class="px-4 py-2 text-left">Location</th>
+          <th class="px-4 py-2 text-left">Status</th>
+          <th class="px-4 py-2 text-left">Printers</th>
+          <th class="px-4 py-2 text-left">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-b">
+          <td class="px-4 py-2">DEPED-QC-001</td>
+          <td class="px-4 py-2 font-bold">DepEd Quezon City Division</td>
+          <td class="px-4 py-2">Quezon City</td>
+          <td class="px-4 py-2 text-green-600">Active</td>
+          <td class="px-4 py-2">15</td>
+          <td class="px-4 py-2 space-x-2">
+            <a href="#" class="text-blue-600">View</a>
+            <a href="#" class="text-green-600">Edit</a>
+            <a href="#" class="text-red-600">Delete</a>
+          </td>
+        </tr>
+        <!-- more rows -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Dropdown Script -->
+<script>
+  function toggleDropdown() {
+    const dropdown = document.getElementById("clientsDropdown");
+    const icon = document.getElementById("dropdownIcon");
+    dropdown.classList.toggle("hidden");
+    icon.classList.toggle("rotate-180");
+  }
+</script>
+    </div>
+  </div>
+
+</body>
+</html>
